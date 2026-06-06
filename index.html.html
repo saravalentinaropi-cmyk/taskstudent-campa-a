@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaña Task Studient</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --border-color: #dfe6e9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Contenedor del enlace superior */
+        .app-link-box {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .app-link {
+            display: inline-block;
+            background: var(--primary-gradient);
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .app-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.4);
+        }
+
+        /* Ficha de datos del estudiante */
+        .student-badge {
+            background: #f8f9fa;
+            border-left: 6px solid #6c5ce7;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 40px;
+        }
+
+        .student-badge p {
+            font-size: 1.05em;
+            margin-bottom: 8px;
+            color: #2d3436;
+        }
+
+        .student-badge p:last-child {
+            margin-bottom: 0;
+        }
+
+        .student-badge p strong {
+            color: #6c5ce7;
+            display: inline-block;
+            width: 100px;
+        }
+
+        /* Encabezados */
+        h1 {
+            font-size: 2.4em;
+            color: #2d3436;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #2d3436;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Textos destacados y Slogan */
+        .campaign-phrase {
+            font-size: 1.35em;
+            font-weight: 700;
+            text-align: center;
+            color: #6c5ce7;
+            margin-bottom: 12px;
+            padding: 0 10px;
+        }
+
+        .campaign-slogan {
+            font-size: 1.2em;
+            text-align: center;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .info-block {
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 5px 0;
+        }
+
+        .info-block p strong {
+            font-size: 1.15em;
+            color: #2d3436;
+        }
+
+        /* Listas limpias */
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 12px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: #4a4a4a;
+            font-size: 1.05em;
+        }
+
+        /* Bloques de Multimedia */
+        .media-center {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .media-center img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Contenedor de Video Responsivo */
+        .video-container {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Enlace directo debajo del video - MÁS GRANDE Y DESTACADO */
+        .video-direct-link {
+            display: inline-block;
+            font-size: 1.35em; /* Aumentado sustancialmente */
+            color: #6c5ce7;
+            text-decoration: none;
+            font-weight: 700; /* Más negrita para llamar la atención */
+            transition: color 0.2s, transform 0.2s;
+            margin-top: 5px;
+            padding: 5px 10px;
+        }
+
+        .video-direct-link:hover {
+            color: #a29bfe;
+            text-decoration: underline;
+        }
+
+        .qr-description {
+            font-size: 1.25em;
+            text-align: center;
+            font-weight: 600;
+            color: #2d3436;
+            margin: 45px 0 25px 0;
+            padding: 0 15px;
+        }
+
+        .qr-display {
+            text-align: center;
+        }
+
+        .qr-display img {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Enlace superior anclado -->
+        <div class="app-link-box">
+            <a href="https://taskstudent.lovable.app/" target="_blank" class="app-link">Ir a Task Student App</a>
+        </div>
+
+        <!-- Ficha técnica académica -->
+        <div class="student-badge">
+            <p><strong>Estudiante:</strong> Sara Valentina Rodríguez Pinzón</p>
+            <p><strong>Curso:</strong> 10B</p>
+            <p><strong>Docente:</strong> Freddy Lemus</p>
+            <p><strong>Materia:</strong> Innovadores</p>
+        </div>
+
+        <!-- Título Principal de la Campaña -->
+        <h1>Campaña Task Studient: Organiza, Recuerda y Logra tus Metas</h1>
+        
+        <!-- Textos de Campaña y Slogan -->
+        <p class="campaign-phrase">"¡No olvides, cumple y triunfa con Task Studient!"</p>
+        <p class="campaign-slogan">Slogan: "Tu día organizado, tu éxito asegurado."</p>
+
+        <!-- Objetivo -->
+        <div class="info-block">
+            <p><strong>Objetivo:</strong> Ayudar a los estudiantes a organizar sus actividades académicas y recordar sus tareas a tiempo mediante el uso de la aplicación Task Studient.</p>
+        </div>
+
+        <!-- Actividades -->
+        <div class="info-block">
+            <p><strong>Actividades:</strong></p>
+            <ol>
+                <li>Jornada de demostración</li>
+                <li>Presentación de la app en el salón.</li>
+                <li>Explicación de cómo crear tareas, programar recordatorios y organizar actividades.</li>
+                <li>Los estudiantes mostrarán cómo organizan su semana en la aplicación.</li>
+                <li>Difusión mediante afiches y redes escolares</li>
+                <li>Publicación de carteles con el logo, eslogan y beneficios de la aplicación.</li>
+                <li>Compartir ejemplos de uso exitoso.</li>
+                <li>Testimonios estudiantiles</li>
+            </ol>
+        </div>
+
+        <!-- Beneficios -->
+        <div class="info-block">
+            <p><strong>Beneficios:</strong></p>
+            <ul>
+                <li>Recordar tareas y trabajos importantes.</li>
+                <li>Mejor administración del tiempo.</li>
+                <li>Reducción del estrés académico.</li>
+                <li>Mayor responsabilidad y cumplimiento.</li>
+                <li>Mejor desempeño escolar.</li>
+            </ul>
+        </div>
+
+        <!-- Póster Publicitario (Imagen 1) -->
+        <h2>Poster Publicitario</h2>
+        <div class="media-center">
+            <img src="WhatsApp Image 2026-06-04 at 6.45.05 PM.jpeg" alt="Poster Publicitario Task Studient">
+        </div>
+
+        <!-- Reproductor de YouTube e Enlace Destacado -->
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/oGGRtiSbmOY?si=PNjGTbl3gY9M9pfL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <a href="https://youtu.be/oGGRtiSbmOY" target="_blank" class="video-direct-link">Por si no te abre: https://youtu.be/oGGRtiSbmOY</a>
+        </div>
+
+        <!-- Galería de Prototipos de la Interfaz (Imágenes de la 2 a la 6) -->
+        <h2>Prototipo</h2>
+        <div class="media-center">
+            <img src="WhatsApp Image 2026-06-05 at 7.26.40 PM.jpeg" alt="Prototipo Interfaz 2">
+        </div>
+        <div class="media-center">
+            <img src="322110c9-8c6a-40c8-bb26-f7e5e8456b01.jpeg" alt="Prototipo Interfaz 3">
+        </div>
+        <div class="media-center">
+            <img src="a06e6349-3bcd-457e-9a9d-3badfe239e43.jpeg" alt="Prototipo Interfaz 4">
+        </div>
+        <div class="media-center">
+            <img src="c6647755-bc40-4a54-9f40-78ab4ceb735e.jpeg" alt="Prototipo Interfaz 5">
+        </div>
+        <div class="media-center">
+            <img src="d5a94f70-06b5-43fd-ab80-c4ac04fe0a08.jpeg" alt="Prototipo Interfaz 6">
+        </div>
+
+        <!-- Llamado a la Acción Final con Código QR (Imagen 7) -->
+        <p class="qr-description">Escanea el codigo para conocer más información de estas tareas (Aqui encuentras muchas Piezas gráficas publicitarias)</p>
+        
+        <div class="qr-display">
+            <img src="cd8b54a3-470e-46bf-aa1b-2c74ce4f20c9.jpeg" alt="Código QR Redes Task Student">
+        </div>
+
+    </div>
+
+</body>
+</html>
